@@ -5,6 +5,8 @@
 #include <string.h>
 #define MAX_ARGS 20
 
+int cd(char *args[]);
+
 int redirect(char *args[]);
 
 int main(int argc, char *argv[]) {
@@ -101,7 +103,7 @@ int main(int argc, char *argv[]) {
 int redirect(char *args[]){
     for (int i = 0; args[i] != NULL; i++){
         if (strcmp(args[i], ">") == 0){
-
+            // no next argument
             if (args[i+1] == NULL){
                 return -1;
             }
@@ -113,9 +115,45 @@ int redirect(char *args[]){
 
             // terminate args at ">"
             args[i] = NULL;
+        }
+        else if (strcmp(args[i], "<") == 0){
+            
+            if (args[i+1] == NULL){
+                return -1;
+            }
+            
+            if (freopen(args[i+1], "r", stdin) == NULL){
+                return -1;
+            }
 
-            return 1;
+            args[i] = NULL;
+        }   
+        else if (strcmp(args[i], ">>") == 0){
+            
+            if (args[i+1] == NULL){
+                return -1;
+            }
+
+            if (freopen(args[i+1], "a", stdout) == NULL){
+                return -1;
+            }
+
+            args[i] = NULL;
+        }
+        else if (strcmp(args[i], "2>") == 0){
+            
+            if (args[i+1] == NULL){
+                return -1;
+            }
+
+            if (freopen(args[i+1], "w", stderr) == NULL){
+                return -1;
+            }
+
+            args[i] = NULL;
         }
     }
     return 0;
 }
+
+
